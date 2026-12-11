@@ -58,3 +58,10 @@ class RuntimePolicy:
     Pipeline schedulers disable this and call context.post_backward()
     explicitly after the complete schedule. Deferred cleanup still runs per backward.
     """
+
+    max_inflight_reduce_scatter_inputs: int = 0
+    """Maximum number of prefetched reduce-scatter inputs awaiting use.
+
+    A positive depth enables prefetch after a recorded schedule completes its first execution.
+    Fused groups use pre-backward events. Unfused groups use post-accumulate-grad events.
+    """
